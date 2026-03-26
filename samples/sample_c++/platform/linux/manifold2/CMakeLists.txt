@@ -85,9 +85,9 @@ if (FFMPEG_FOUND)
             OUTPUT_VARIABLE ffmpeg_version_output
             OUTPUT_STRIP_TRAILING_WHITESPACE
             )
-    string(REGEX MATCH "version.*Copyright" ffmpeg_version_line ${ffmpeg_version_output})
-    string(REGEX MATCH " .* " ffmpeg_version ${ffmpeg_version_line})
-    string(REGEX MATCH "^ 5.*$" ffmpeg_major_version ${ffmpeg_version})
+    string(REGEX MATCH "version.*Copyright" ffmpeg_version_line "${ffmpeg_version_output}")
+    string(REGEX MATCH " .* " ffmpeg_version "${ffmpeg_version_line}")
+    string(REGEX MATCH "^ 5.*$" ffmpeg_major_version "${ffmpeg_version}")
 
     if (HEAD${ffmpeg_major_version} STREQUAL "HEAD")
         message(STATUS " - Version: ${ffmpeg_version}")
@@ -110,7 +110,8 @@ if (OPUS_FOUND)
     message(STATUS " - Libraries: ${OPUS_LIBRARY}")
 
     add_definitions(-DOPUS_INSTALLED)
-    target_link_libraries(${PROJECT_NAME} /usr/local/lib/libopus.a)
+    target_link_libraries(${PROJECT_NAME} ${OPUS_LIBRARY})
+
 else ()
     message(STATUS "Cannot Find OPUS")
 endif (OPUS_FOUND)
@@ -122,7 +123,7 @@ if (LIBUSB_FOUND)
     message(STATUS " - Libraries: ${LIBUSB_LIBRARY}")
 
     add_definitions(-DLIBUSB_INSTALLED)
-    target_link_libraries(${PROJECT_NAME} usb-1.0)
+    target_link_libraries(${PROJECT_NAME} ${LIBUSB_LIBRARY})
 else ()
     message(STATUS "Cannot Find LIBUSB")
 endif (LIBUSB_FOUND)
