@@ -134,9 +134,9 @@ endif ()
 
 target_link_libraries(${PROJECT_NAME} m)
 
-add_custom_command(TARGET ${PROJECT_NAME}
-        PRE_LINK COMMAND cmake ..
-        WORKING_DIRECTORY ${CMAKE_BINARY_DIR})
+# add_custom_command(TARGET ${PROJECT_NAME}
+#         PRE_LINK COMMAND cmake ..
+#         WORKING_DIRECTORY ${CMAKE_BINARY_DIR})
 
 target_include_directories(${PROJECT_NAME} PRIVATE ${OpenCV_INCLUDE_DIRS})
 if (OpenCV_FOUND)
